@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.env
+*.db
+chroma_db/
+*.log
+.idea/
+.vscode/
+*.sqlite3
+cvenv/
+__pycache__/
+*.pyc
+# VS Code
+.vscode/
+
+# Ollama / model files
+*.gguf
+models/

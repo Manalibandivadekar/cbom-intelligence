@@ -1,0 +1,92 @@
+# Run all 10 apps for CBOM generation
+# Usage: docker compose up -d
+# Then point your HPE CBOM generator at each container
+
+services:
+  # --- Supporting Services ---
+  mariadb:
+    image: mariadb:10.11
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=moodle
+      - MYSQL_USER=moodle
+      - MYSQL_PASSWORD=moodle
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # --- Legacy/Weak Crypto ---
+  wordpress:
+    image: wordpress:latest
+    ports: ["8081:80"]
+    environment:
+      - WORDPRESS_DB_HOST=mariadb
+      - WORDPRESS_DB_USER=root
+      - WORDPRESS_DB_PASSWORD=root
+      - WORDPRESS_DB_NAME=wordpress
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  moodle:
+    image: bitnami/moodle:latest
+    ports: ["8082:8080"]
+    environment:
+      - MOODLE_DATABASE_HOST=mariadb
+      - MOODLE_DATABASE_PORT_NUMBER=3306
+      - MOODLE_DATABASE_USER=moodle
+      - MOODLE_DATABASE_PASSWORD=moodle
+      - MOODLE_DATABASE_NAME=moodle
+      - ALLOW_EMPTY_PASSWORD=no
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  mediawiki:
+    image: mediawiki:latest
+    ports: ["8083:80"]
+
+  # --- Modern but Quantum-Vulnerable ---
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    ports: ["8084:8080"]
+    command: start-dev
+
+  gitea:
+    image: gitea/gitea:latest
+    ports: ["8085:3000"]
+
+  nextcloud:
+    image: nextcloud:latest
+    ports: ["8086:80"]
+
+  minio:
+    image: minio/minio:latest
+    ports: ["8087:9000", "8089:9001"]
+    command: server /data --console-address ":9001"
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+
+  # --- Crypto-Heavy ---
+  vault:
+    image: hashicorp/vault:latest
+    ports: ["8200:8200"]
+    environment:
+      - VAULT_DEV_ROOT_TOKEN_ID=dev-token
+      - SKIP_SETCAP=true
+    command: server -dev -dev-listen-address="0.0.0.0:8200"
+
+  step-ca:
+    image: smallstep/step-ca:latest
+    ports: ["9000:9443"]
+    environment:
+      - DOCKER_STEPCA_INIT_NAME=CBOM Test CA
+      - DOCKER_STEPCA_INIT_DNS_NAMES=localhost,step-ca
+      - DOCKER_STEPCA_INIT_REMOTE_MANAGEMENT=true
+
+  vaultwarden:
+    image: vaultwarden/server:latest
+    ports: ["8088:80"]

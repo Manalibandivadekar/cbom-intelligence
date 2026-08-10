@@ -1,0 +1,168 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:ae69bd55-d733-4935-bd62-5e6970e8e0cc",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-26T06:53:25.748518",
+    "component": {
+      "type": "application",
+      "bom-ref": "app-minio",
+      "name": "minio",
+      "version": "latest",
+      "description": "MinIO - S3-compatible object storage"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "lib-go-crypto",
+      "name": "Go crypto",
+      "description": "Go standard library crypto packages"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-aes-256-gcm-256-df3c03",
+      "name": "AES-256-GCM",
+      "description": "Server-side encryption SSE-S3 and SSE-C",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-sha-256-256-e3f896",
+      "name": "SHA-256",
+      "description": "Content hash for AWS SigV4 request signing",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-hmac-sha256-256-9e51ee",
+      "name": "HMAC-SHA256",
+      "description": "AWS Signature V4 request authentication",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "cryptoFunctions": [
+            "tag"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-chacha20-poly1305-256-653aa3",
+      "name": "ChaCha20-Poly1305",
+      "description": "Disk encryption (DARE format)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-argon2-e14df4",
+      "name": "Argon2",
+      "description": "KMS master key derivation",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "derive"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-ecdsa-2d475c",
+      "name": "ECDSA",
+      "description": "TLS certificate support (P-256)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-rsa-2048-bc6c53",
+      "name": "RSA",
+      "description": "TLS certificate support, STS AssumeRole",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-http-a26514",
+      "name": "HTTP 1.1 (No TLS)",
+      "description": "API port running without TLS",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "HTTP",
+          "version": "1.1",
+          "cipherSuites": []
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app-minio",
+      "dependsOn": [
+        "lib-go-crypto",
+        "algo-aes-256-gcm-256-df3c03",
+        "algo-sha-256-256-e3f896",
+        "algo-hmac-sha256-256-9e51ee",
+        "algo-chacha20-poly1305-256-653aa3",
+        "algo-argon2-e14df4",
+        "algo-ecdsa-2d475c",
+        "algo-rsa-2048-bc6c53",
+        "protocol-http-a26514"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:f431660c-cf28-4390-86a1-ca137f70534a",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-26T06:53:21.198938",
+    "component": {
+      "type": "application",
+      "bom-ref": "app-webgoat",
+      "name": "webgoat",
+      "version": "latest",
+      "description": "WebGoat - OWASP deliberately insecure web application for learning"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "lib-java-cryptography-extension-jce",
+      "name": "Java Cryptography Extension (JCE)",
+      "description": "Java built-in crypto (intentionally misconfigured)"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-md5-128-b6e426",
+      "name": "MD5",
+      "description": "Intentionally weak - password hashing lesson",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "128"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-sha-1-160-4194d3",
+      "name": "SHA-1",
+      "description": "Intentionally weak - hashing lesson",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "160"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-des-56-b38514",
+      "name": "DES",
+      "description": "Intentionally weak - encryption lesson",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "56"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-3des-168-809a61",
+      "name": "3DES",
+      "description": "Intentionally weak - Triple DES lesson",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "168"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-rc4-128-0e1129",
+      "name": "RC4",
+      "description": "Intentionally weak - stream cipher lesson",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "stream-cipher",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "128"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-rsa-1024-ee357e",
+      "name": "RSA",
+      "description": "Intentionally weak RSA key size for demo",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "parameterSetIdentifier": "1024"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-rsa-2048-874200",
+      "name": "RSA",
+      "description": "JWT RS256 signing in JWT lessons",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-aes-128-cbc-128-15437f",
+      "name": "AES-128-CBC",
+      "description": "Crypto lesson - CBC padding oracle",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "128"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-aes-256-gcm-256-c2bb34",
+      "name": "AES-256-GCM",
+      "description": "Correct encryption example",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-hmac-sha256-256-0f3d89",
+      "name": "HMAC-SHA256",
+      "description": "JWT HS256 signing in JWT lessons",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "cryptoFunctions": [
+            "tag"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-sha-256-256-a8dacc",
+      "name": "SHA-256",
+      "description": "Secure hashing examples",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-http-cdf69a",
+      "name": "HTTP 1.1 (No TLS)",
+      "description": "Dev mode - intentionally no TLS",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "HTTP",
+          "version": "1.1",
+          "cipherSuites": []
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app-webgoat",
+      "dependsOn": [
+        "lib-java-cryptography-extension-jce",
+        "algo-md5-128-b6e426",
+        "algo-sha-1-160-4194d3",
+        "algo-des-56-b38514",
+        "algo-3des-168-809a61",
+        "algo-rc4-128-0e1129",
+        "algo-rsa-1024-ee357e",
+        "algo-rsa-2048-874200",
+        "algo-aes-128-cbc-128-15437f",
+        "algo-aes-256-gcm-256-c2bb34",
+        "algo-hmac-sha256-256-0f3d89",
+        "algo-sha-256-256-a8dacc",
+        "protocol-http-cdf69a"
+      ]
+    }
+  ]
+}

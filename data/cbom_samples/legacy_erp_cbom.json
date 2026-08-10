@@ -1,0 +1,177 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "serialNumber": "urn:uuid:f0e1d2c3-b4a5-6789-0abc-def012345678",
+  "metadata": {
+    "timestamp": "2026-07-20T14:00:00Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "app-legacy-erp",
+      "name": "Legacy ERP System",
+      "version": "2.8.5",
+      "description": "Enterprise resource planning system with legacy crypto"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-tls-10",
+      "name": "TLS 1.0 Configuration",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "TLS",
+          "version": "1.0",
+          "cipherSuites": [
+            {"name": "TLS_RSA_WITH_3DES_EDE_CBC_SHA"},
+            {"name": "TLS_RSA_WITH_RC4_128_SHA"}
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-algo-rsa1024",
+      "name": "RSA-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "1024",
+          "cryptoFunctions": ["sign", "verify", "encapsulate", "decapsulate"]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-algo-des",
+      "name": "DES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameterSetIdentifier": "56",
+          "mode": "cbc",
+          "cryptoFunctions": ["encrypt", "decrypt"]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-algo-3des-legacy",
+      "name": "3DES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameterSetIdentifier": "168",
+          "mode": "cbc",
+          "cryptoFunctions": ["encrypt", "decrypt"]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-algo-rc4",
+      "name": "RC4",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "stream-cipher",
+          "parameterSetIdentifier": "128",
+          "cryptoFunctions": ["encrypt", "decrypt"]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-algo-md5-legacy",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "128",
+          "cryptoFunctions": ["digest"]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-algo-sha1-legacy",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "160",
+          "cryptoFunctions": ["digest"]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-algo-dsa",
+      "name": "DSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "1024",
+          "cryptoFunctions": ["sign", "verify"]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-cert-erp",
+      "name": "ERP Server Certificate",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=erp.internal.example.com",
+          "issuerName": "CN=Internal CA",
+          "notValidBefore": "2024-01-01T00:00:00Z",
+          "notValidAfter": "2025-12-31T23:59:59Z",
+          "signatureAlgorithmRef": "crypto-algo-rsa1024",
+          "subjectPublicKeyRef": "crypto-algo-rsa1024"
+        }
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-openssl-legacy",
+      "name": "OpenSSL",
+      "version": "1.0.2u",
+      "description": "Legacy OpenSSL library (EOL)"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app-legacy-erp",
+      "dependsOn": ["crypto-tls-10", "lib-openssl-legacy"]
+    },
+    {
+      "ref": "crypto-tls-10",
+      "dependsOn": [
+        "crypto-algo-rsa1024",
+        "crypto-algo-3des-legacy",
+        "crypto-algo-rc4",
+        "crypto-algo-sha1-legacy"
+      ]
+    },
+    {
+      "ref": "lib-openssl-legacy",
+      "dependsOn": [
+        "crypto-algo-rsa1024",
+        "crypto-algo-des",
+        "crypto-algo-3des-legacy",
+        "crypto-algo-rc4",
+        "crypto-algo-md5-legacy",
+        "crypto-algo-sha1-legacy",
+        "crypto-algo-dsa"
+      ]
+    }
+  ]
+}

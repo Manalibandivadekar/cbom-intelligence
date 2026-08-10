@@ -1,0 +1,200 @@
+{
+  "generated_at": "2026-07-26T11:09:39.411470+00:00",
+  "application": {
+    "name": "wordpress",
+    "version": "latest",
+    "source_cbom": "data\\cbom_samples\\cbom_wordpress.json"
+  },
+  "modernization_score": {
+    "overall": 48.0,
+    "grade": "D",
+    "quantum_readiness_pct": 50.0,
+    "breakdown": [
+      {
+        "category": "Algorithm Security",
+        "score": 40,
+        "weight": 0.35,
+        "weighted_score": 14.0,
+        "details": "3/6 algorithms are currently secure. 2 deprecated, 1 quantum-vulnerable."
+      },
+      {
+        "category": "Quantum Readiness",
+        "score": 50.0,
+        "weight": 0.25,
+        "weighted_score": 12.5,
+        "details": "3/6 algorithms are quantum-safe."
+      },
+      {
+        "category": "Policy Compliance",
+        "score": 30,
+        "weight": 0.2,
+        "weighted_score": 6.0,
+        "details": "4 violations: 3 critical, 1 high, 0 medium."
+      },
+      {
+        "category": "Certificate Health",
+        "score": 100.0,
+        "weight": 0.1,
+        "weighted_score": 10.0,
+        "details": "No certificates to assess."
+      },
+      {
+        "category": "Dependency Risk",
+        "score": 55,
+        "weight": 0.1,
+        "weighted_score": 5.5,
+        "details": "0 components with high blast radius, 3 critical-risk items."
+      }
+    ]
+  },
+  "inventory": {
+    "total_components": 8,
+    "algorithms": 6,
+    "certificates": 0,
+    "protocols": 1,
+    "libraries": 1
+  },
+  "risk_assessment": {
+    "overall_risk": "HIGH",
+    "overall_score": 2.57,
+    "items": [
+      {
+        "component": "MD5",
+        "risk_level": "CRITICAL",
+        "risk_score": 4,
+        "reasons": [
+          "MD5 is deprecated/broken"
+        ],
+        "recommendation": "SHA-256 or SHA-3-256"
+      },
+      {
+        "component": "SHA-1",
+        "risk_level": "CRITICAL",
+        "risk_score": 4,
+        "reasons": [
+          "SHA-1 is deprecated/broken"
+        ],
+        "recommendation": "SHA-256 or SHA-3-256"
+      },
+      {
+        "component": "HTTP 1.1 (No TLS)",
+        "risk_level": "CRITICAL",
+        "risk_score": 4,
+        "reasons": [
+          "TLS 1.1 is deprecated (RFC 8996)"
+        ],
+        "recommendation": "Upgrade to TLS 1.3"
+      },
+      {
+        "component": "RSA",
+        "risk_level": "HIGH",
+        "risk_score": 3,
+        "reasons": [
+          "RSA is quantum-vulnerable"
+        ],
+        "recommendation": "ML-KEM-768 + ML-DSA-65 (hybrid recommended during transition)"
+      },
+      {
+        "component": "SHA-256",
+        "risk_level": "LOW",
+        "risk_score": 1,
+        "reasons": [
+          "Algorithm meets current standards"
+        ],
+        "recommendation": "No migration needed"
+      },
+      {
+        "component": "AES-256-CBC",
+        "risk_level": "LOW",
+        "risk_score": 1,
+        "reasons": [
+          "Algorithm meets current standards"
+        ],
+        "recommendation": "No migration needed"
+      },
+      {
+        "component": "HMAC-SHA256",
+        "risk_level": "LOW",
+        "risk_score": 1,
+        "reasons": [
+          "Algorithm meets current standards"
+        ],
+        "recommendation": "No migration needed"
+      }
+    ]
+  },
+  "policy_compliance": {
+    "compliant": false,
+    "violations": [
+      {
+        "component": "MD5",
+        "severity": "CRITICAL",
+        "violation": "Algorithm MD5 is banned by policy"
+      },
+      {
+        "component": "SHA-1",
+        "severity": "CRITICAL",
+        "violation": "Algorithm SHA-1 is banned by policy"
+      },
+      {
+        "component": "SHA-1",
+        "severity": "CRITICAL",
+        "violation": "Algorithm SHA-1 is banned by policy"
+      },
+      {
+        "component": "RSA",
+        "severity": "HIGH",
+        "violation": "Algorithm RSA is quantum-vulnerable; PQC migration required"
+      }
+    ]
+  },
+  "migration_plan": {
+    "timeline": "IMMEDIATE: Critical vulnerabilities require action within 30 days.",
+    "steps": [
+      {
+        "priority": 1,
+        "component": "MD5",
+        "current": "MD5",
+        "replacement": "SHA-256 or SHA-3-256",
+        "effort": "HIGH",
+        "rationale": "MD5 is deprecated/broken",
+        "dependencies_affected": [
+          "app-wordpress"
+        ]
+      },
+      {
+        "priority": 2,
+        "component": "SHA-1",
+        "current": "SHA-1",
+        "replacement": "SHA-256 or SHA-3-256",
+        "effort": "HIGH",
+        "rationale": "SHA-1 is deprecated/broken",
+        "dependencies_affected": [
+          "app-wordpress"
+        ]
+      },
+      {
+        "priority": 3,
+        "component": "HTTP 1.1 (No TLS)",
+        "current": "HTTP 1.1 (No TLS)",
+        "replacement": "Upgrade to TLS 1.3",
+        "effort": "HIGH",
+        "rationale": "TLS 1.1 is deprecated (RFC 8996)",
+        "dependencies_affected": [
+          "app-wordpress"
+        ]
+      },
+      {
+        "priority": 4,
+        "component": "RSA",
+        "current": "RSA",
+        "replacement": "ML-KEM-768 + ML-DSA-65 (hybrid recommended during transition)",
+        "effort": "MEDIUM",
+        "rationale": "RSA is quantum-vulnerable",
+        "dependencies_affected": [
+          "app-wordpress"
+        ]
+      }
+    ]
+  }
+}

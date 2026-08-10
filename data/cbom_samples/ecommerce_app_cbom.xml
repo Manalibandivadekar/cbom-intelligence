@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bom xmlns="http://cyclonedx.org/schema/bom/1.6"
+     version="1"
+     serialNumber="urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79">
+  <metadata>
+    <timestamp>2026-07-20T10:00:00Z</timestamp>
+    <component type="application" bom-ref="app-ecommerce">
+      <name>E-Commerce Platform</name>
+      <version>3.2.1</version>
+      <description>Sample e-commerce web application</description>
+    </component>
+  </metadata>
+
+  <components>
+    <!-- TLS Configuration -->
+    <component type="cryptographic-asset" bom-ref="crypto-tls-1">
+      <name>TLS 1.2 Configuration</name>
+      <cryptoProperties>
+        <assetType>protocol</assetType>
+        <protocolProperties>
+          <type>TLS</type>
+          <version>1.2</version>
+          <cipherSuites>
+            <cipherSuite>
+              <name>TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384</name>
+            </cipherSuite>
+            <cipherSuite>
+              <name>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</name>
+            </cipherSuite>
+          </cipherSuites>
+        </protocolProperties>
+      </cryptoProperties>
+    </component>
+
+    <!-- RSA Key Pair -->
+    <component type="cryptographic-asset" bom-ref="crypto-rsa-2048">
+      <name>Server RSA Key</name>
+      <cryptoProperties>
+        <assetType>related-crypto-material</assetType>
+        <algorithmProperties>
+          <parameterSetIdentifier>2048</parameterSetIdentifier>
+        </algorithmProperties>
+        <relatedCryptoMaterialProperties>
+          <type>key-pair</type>
+          <size>2048</size>
+        </relatedCryptoMaterialProperties>
+        <oid>1.2.840.113549.1.1.1</oid>
+      </cryptoProperties>
+    </component>
+
+    <!-- RSA Algorithm -->
+    <component type="cryptographic-asset" bom-ref="crypto-algo-rsa">
+      <name>RSA</name>
+      <cryptoProperties>
+        <assetType>algorithm</assetType>
+        <algorithmProperties>
+          <primitive>pke</primitive>
+          <parameterSetIdentifier>2048</parameterSetIdentifier>
+          <cryptoFunctions>
+            <cryptoFunction>sign</cryptoFunction>
+            <cryptoFunction>verify</cryptoFunction>
+            <cryptoFunction>encapsulate</cryptoFunction>
+            <cryptoFunction>decapsulate</cryptoFunction>
+          </cryptoFunctions>
+        </algorithmProperties>
+      </cryptoProperties>
+    </component>
+
+    <!-- AES-256-GCM -->
+    <component type="cryptographic-asset" bom-ref="crypto-algo-aes256">
+      <name>AES-256-GCM</name>
+      <cryptoProperties>
+        <assetType>algorithm</assetType>
+        <algorithmProperties>
+          <primitive>ae</primitive>
+          <parameterSetIdentifier>256</parameterSetIdentifier>
+          <mode>gcm</mode>
+          <cryptoFunctions>
+            <cryptoFunction>encrypt</cryptoFunction>
+            <cryptoFunction>decrypt</cryptoFunction>
+          </cryptoFunctions>
+        </algorithmProperties>
+      </cryptoProperties>
+    </component>
+
+    <!-- SHA-256 -->
+    <component type="cryptographic-asset" bom-ref="crypto-algo-sha256">
+      <name>SHA-256</name>
+      <cryptoProperties>
+        <assetType>algorithm</assetType>
+        <algorithmProperties>
+          <primitive>hash</primitive>
+          <parameterSetIdentifier>256</parameterSetIdentifier>
+          <cryptoFunctions>
+            <cryptoFunction>digest</cryptoFunction>
+          </cryptoFunctions>
+        </algorithmProperties>
+      </cryptoProperties>
+    </component>
+
+    <!-- SHA-1 (legacy, deprecated) -->
+    <component type="cryptographic-asset" bom-ref="crypto-algo-sha1">
+      <name>SHA-1</name>
+      <cryptoProperties>
+        <assetType>algorithm</assetType>
+        <algorithmProperties>
+          <primitive>hash</primitive>
+          <parameterSetIdentifier>160</parameterSetIdentifier>
+          <cryptoFunctions>
+            <cryptoFunction>digest</cryptoFunction>
+          </cryptoFunctions>
+        </algorithmProperties>
+      </cryptoProperties>
+    </component>
+
+    <!-- ECDSA with P-256 -->
+    <component type="cryptographic-asset" bom-ref="crypto-algo-ecdsa">
+      <name>ECDSA</name>
+      <cryptoProperties>
+        <assetType>algorithm</assetType>
+        <algorithmProperties>
+          <primitive>signature</primitive>
+          <curve>secp256r1</curve>
+          <cryptoFunctions>
+            <cryptoFunction>sign</cryptoFunction>
+            <cryptoFunction>verify</cryptoFunction>
+          </cryptoFunctions>
+        </algorithmProperties>
+      </cryptoProperties>
+    </component>
+
+    <!-- ECDH Key Exchange -->
+    <component type="cryptographic-asset" bom-ref="crypto-algo-ecdh">
+      <name>ECDH</name>
+      <cryptoProperties>
+        <assetType>algorithm</assetType>
+        <algorithmProperties>
+          <primitive>key-agree</primitive>
+          <curve>secp256r1</curve>
+          <cryptoFunctions>
+            <cryptoFunction>encapsulate</cryptoFunction>
+            <cryptoFunction>decapsulate</cryptoFunction>
+          </cryptoFunctions>
+        </algorithmProperties>
+      </cryptoProperties>
+    </component>
+
+    <!-- X.509 Certificate -->
+    <component type="cryptographic-asset" bom-ref="crypto-cert-server">
+      <name>Server TLS Certificate</name>
+      <cryptoProperties>
+        <assetType>certificate</assetType>
+        <certificateProperties>
+          <subjectName>CN=ecommerce.example.com</subjectName>
+          <issuerName>CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1</issuerName>
+          <notValidBefore>2025-01-15T00:00:00Z</notValidBefore>
+          <notValidAfter>2026-01-15T23:59:59Z</notValidAfter>
+          <signatureAlgorithmRef>crypto-algo-rsa</signatureAlgorithmRef>
+          <subjectPublicKeyRef>crypto-rsa-2048</subjectPublicKeyRef>
+        </certificateProperties>
+      </cryptoProperties>
+    </component>
+
+    <!-- OpenSSL Library -->
+    <component type="library" bom-ref="lib-openssl">
+      <name>OpenSSL</name>
+      <version>1.1.1w</version>
+      <description>TLS/SSL and crypto library</description>
+    </component>
+
+    <!-- MD5 (legacy, vulnerable) -->
+    <component type="cryptographic-asset" bom-ref="crypto-algo-md5">
+      <name>MD5</name>
+      <cryptoProperties>
+        <assetType>algorithm</assetType>
+        <algorithmProperties>
+          <primitive>hash</primitive>
+          <parameterSetIdentifier>128</parameterSetIdentifier>
+          <cryptoFunctions>
+            <cryptoFunction>digest</cryptoFunction>
+          </cryptoFunctions>
+        </algorithmProperties>
+      </cryptoProperties>
+    </component>
+
+    <!-- 3DES (legacy) -->
+    <component type="cryptographic-asset" bom-ref="crypto-algo-3des">
+      <name>3DES</name>
+      <cryptoProperties>
+        <assetType>algorithm</assetType>
+        <algorithmProperties>
+          <primitive>block-cipher</primitive>
+          <parameterSetIdentifier>168</parameterSetIdentifier>
+          <mode>cbc</mode>
+          <cryptoFunctions>
+            <cryptoFunction>encrypt</cryptoFunction>
+            <cryptoFunction>decrypt</cryptoFunction>
+          </cryptoFunctions>
+        </algorithmProperties>
+      </cryptoProperties>
+    </component>
+  </components>
+
+  <dependencies>
+    <dependency ref="app-ecommerce">
+      <dependency ref="crypto-tls-1"/>
+      <dependency ref="lib-openssl"/>
+    </dependency>
+    <dependency ref="crypto-tls-1">
+      <dependency ref="crypto-algo-rsa"/>
+      <dependency ref="crypto-algo-aes256"/>
+      <dependency ref="crypto-algo-sha256"/>
+      <dependency ref="crypto-algo-ecdsa"/>
+      <dependency ref="crypto-algo-ecdh"/>
+    </dependency>
+    <dependency ref="lib-openssl">
+      <dependency ref="crypto-algo-rsa"/>
+      <dependency ref="crypto-algo-aes256"/>
+      <dependency ref="crypto-algo-sha256"/>
+      <dependency ref="crypto-algo-sha1"/>
+      <dependency ref="crypto-algo-ecdsa"/>
+      <dependency ref="crypto-algo-md5"/>
+      <dependency ref="crypto-algo-3des"/>
+    </dependency>
+  </dependencies>
+</bom>

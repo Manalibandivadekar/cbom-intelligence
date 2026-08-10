@@ -1,0 +1,272 @@
+
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:f2d06d05-3418-457f-8cdf-ebbbb8d111fc",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-26T06:45:53.812956",
+    "component": {
+      "type": "application",
+      "bom-ref": "app-vault",
+      "name": "vault",
+      "version": "latest",
+      "description": "HashiCorp Vault - Secrets management and data protection"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "lib-go-crypto",
+      "name": "Go crypto",
+      "description": "Go standard library + hashicorp/vault/sdk/helper/keysutil"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-aes-256-gcm-256-251d18",
+      "name": "AES-256-GCM",
+      "description": "Barrier encryption for all stored data",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-chacha20-poly1305-256-df6ab3",
+      "name": "ChaCha20-Poly1305",
+      "description": "Transit secrets engine (chacha20-poly1305 key type)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-rsa-2048-6073a9",
+      "name": "RSA",
+      "description": "Transit engine RSA key type, PKI secrets engine CA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-rsa-4096-319ded",
+      "name": "RSA",
+      "description": "PKI secrets engine with 4096-bit CA keys",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "parameterSetIdentifier": "4096"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-ecdsa-437e09",
+      "name": "ECDSA",
+      "description": "Transit engine ECDSA P-256/P-384/P-521 signing",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-ed25519-d4f6e9",
+      "name": "Ed25519",
+      "description": "Transit engine ed25519 signing key type",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-sha-256-256-fbba9b",
+      "name": "SHA-256",
+      "description": "Shamir secret sharing, seal key derivation",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-sha-512-512-507d5c",
+      "name": "SHA-512",
+      "description": "HMAC for token generation",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "512"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-hmac-sha256-256-ca026a",
+      "name": "HMAC-SHA256",
+      "description": "Transit HMAC operations, audit HMAC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "cryptoFunctions": [
+            "tag"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-hmac-sha512-512-140491",
+      "name": "HMAC-SHA512",
+      "description": "Transit HMAC with SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "cryptoFunctions": [
+            "tag"
+          ],
+          "parameterSetIdentifier": "512"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-pbkdf2-3fa8c6",
+      "name": "PBKDF2",
+      "description": "Userpass auth backend password hashing",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "derive"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-bcrypt-f5bc98",
+      "name": "bcrypt",
+      "description": "Userpass auth backend bcrypt option",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "derive"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-aes-128-gcm-128-1daeb6",
+      "name": "AES-128-GCM",
+      "description": "Transit engine aes128-gcm96 key type",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "128"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-http-154dcc",
+      "name": "HTTP 1.1 (No TLS)",
+      "description": "Dev mode runs without TLS",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "HTTP",
+          "version": "1.1",
+          "cipherSuites": []
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app-vault",
+      "dependsOn": [
+        "lib-go-crypto",
+        "algo-aes-256-gcm-256-251d18",
+        "algo-chacha20-poly1305-256-df6ab3",
+        "algo-rsa-2048-6073a9",
+        "algo-rsa-4096-319ded",
+        "algo-ecdsa-437e09",
+        "algo-ed25519-d4f6e9",
+        "algo-sha-256-256-fbba9b",
+        "algo-sha-512-512-507d5c",
+        "algo-hmac-sha256-256-ca026a",
+        "algo-hmac-sha512-512-140491",
+        "algo-pbkdf2-3fa8c6",
+        "algo-bcrypt-f5bc98",
+        "algo-aes-128-gcm-128-1daeb6",
+        "protocol-http-154dcc"
+      ]
+    }
+  ]
+}

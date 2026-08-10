@@ -1,0 +1,149 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:6c3b90c4-9b41-453e-8d99-b64612f9c49e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-26T06:48:32.041267",
+    "component": {
+      "type": "application",
+      "bom-ref": "app-mediawiki",
+      "name": "mediawiki",
+      "version": "latest",
+      "description": "MediaWiki - Wiki engine used by Wikipedia"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "lib-openssl",
+      "name": "OpenSSL",
+      "description": "via PHP openssl extension"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-md5-128-ee3948",
+      "name": "MD5",
+      "description": "Legacy password hashing ($B$ prefix)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "128"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-sha-256-256-1521af",
+      "name": "SHA-256",
+      "description": "Default password hashing (pbkdf2-hmac-sha256)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-sha-512-512-dfebfa",
+      "name": "SHA-512",
+      "description": "Password hashing option (pbkdf2-hmac-sha512)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "512"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-pbkdf2-e9256d",
+      "name": "PBKDF2",
+      "description": "Password key derivation with SHA-256/SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "derive"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-hmac-sha256-256-3aa91f",
+      "name": "HMAC-SHA256",
+      "description": "Session token integrity and CSRF tokens",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "cryptoFunctions": [
+            "tag"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-aes-256-ctr-256-3093e7",
+      "name": "AES-256-CTR",
+      "description": "SecretKey encryption of stored secrets",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-http-9997b5",
+      "name": "HTTP 1.1 (No TLS)",
+      "description": "Default Docker config has no TLS",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "HTTP",
+          "version": "1.1",
+          "cipherSuites": []
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app-mediawiki",
+      "dependsOn": [
+        "lib-openssl",
+        "algo-md5-128-ee3948",
+        "algo-sha-256-256-1521af",
+        "algo-sha-512-512-dfebfa",
+        "algo-pbkdf2-e9256d",
+        "algo-hmac-sha256-256-3aa91f",
+        "algo-aes-256-ctr-256-3093e7",
+        "protocol-http-9997b5"
+      ]
+    }
+  ]
+}

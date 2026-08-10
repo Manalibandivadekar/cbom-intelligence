@@ -1,0 +1,216 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:79ce737d-53e9-4a2d-a5fa-e18be60ffe8d",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-26T06:46:10.937576",
+    "component": {
+      "type": "application",
+      "bom-ref": "app-gitea",
+      "name": "gitea",
+      "version": "latest",
+      "description": "Gitea - Self-hosted Git service written in Go"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "lib-go-crypto",
+      "name": "Go crypto",
+      "description": "Go standard library crypto packages"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-ed25519-9ac2c3",
+      "name": "Ed25519",
+      "description": "SSH key authentication (default key type)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-rsa-2048-607927",
+      "name": "RSA",
+      "description": "SSH RSA key support, GPG signature verification",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-ecdsa-f5b692",
+      "name": "ECDSA",
+      "description": "SSH ECDSA key support (P-256, P-384, P-521)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-sha-256-256-9a41b0",
+      "name": "SHA-256",
+      "description": "Git object hashing (SHA-256 repos), commit verification",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-sha-1-160-9adca1",
+      "name": "SHA-1",
+      "description": "Git object hashing (legacy SHA-1 repos)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "160"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-pbkdf2-6326c9",
+      "name": "PBKDF2",
+      "description": "Password hashing with SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "derive"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-argon2-8216b8",
+      "name": "Argon2",
+      "description": "Password hashing option (argon2id)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "derive"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-bcrypt-f19c0c",
+      "name": "bcrypt",
+      "description": "Password hashing option",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "derive"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-aes-256-gcm-256-14a070",
+      "name": "AES-256-GCM",
+      "description": "Two-factor secret encryption, webhook secret storage",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-hmac-sha256-256-059c02",
+      "name": "HMAC-SHA256",
+      "description": "Webhook signature verification",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "cryptoFunctions": [
+            "tag"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-http-a8fa69",
+      "name": "HTTP 1.1 (No TLS)",
+      "description": "Default Docker config has no TLS",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "HTTP",
+          "version": "1.1",
+          "cipherSuites": []
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app-gitea",
+      "dependsOn": [
+        "lib-go-crypto",
+        "algo-ed25519-9ac2c3",
+        "algo-rsa-2048-607927",
+        "algo-ecdsa-f5b692",
+        "algo-sha-256-256-9a41b0",
+        "algo-sha-1-160-9adca1",
+        "algo-pbkdf2-6326c9",
+        "algo-argon2-8216b8",
+        "algo-bcrypt-f19c0c",
+        "algo-aes-256-gcm-256-14a070",
+        "algo-hmac-sha256-256-059c02",
+        "protocol-http-a8fa69"
+      ]
+    }
+  ]
+}

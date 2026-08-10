@@ -1,0 +1,160 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "serialNumber": "urn:uuid:a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "metadata": {
+    "timestamp": "2026-07-20T12:00:00Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "app-banking-api",
+      "name": "Banking API Service",
+      "version": "5.1.0",
+      "description": "Core banking REST API microservice"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-tls-13",
+      "name": "TLS 1.3 Configuration",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "TLS",
+          "version": "1.3",
+          "cipherSuites": [
+            {"name": "TLS_AES_256_GCM_SHA384"},
+            {"name": "TLS_CHACHA20_POLY1305_SHA256"}
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-algo-rsa4096",
+      "name": "RSA-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "4096",
+          "cryptoFunctions": ["sign", "verify", "encapsulate", "decapsulate"]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-algo-aes256-gcm",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "parameterSetIdentifier": "256",
+          "mode": "gcm",
+          "cryptoFunctions": ["encrypt", "decrypt"]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-algo-sha384",
+      "name": "SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "384",
+          "cryptoFunctions": ["digest"]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-algo-ecdsa-p384",
+      "name": "ECDSA-P384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "secp384r1",
+          "cryptoFunctions": ["sign", "verify"]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-algo-hmac-sha256",
+      "name": "HMAC-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": ["tag"]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-cert-api",
+      "name": "API Server Certificate",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=api.bank.example.com",
+          "issuerName": "CN=Let's Encrypt Authority X3",
+          "notValidBefore": "2026-06-01T00:00:00Z",
+          "notValidAfter": "2026-09-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto-algo-ecdsa-p384",
+          "subjectPublicKeyRef": "crypto-algo-rsa4096"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-algo-ed25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "ed25519",
+          "cryptoFunctions": ["sign", "verify"]
+        }
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-bouncycastle",
+      "name": "Bouncy Castle",
+      "version": "1.78",
+      "description": "Java cryptographic library"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app-banking-api",
+      "dependsOn": ["crypto-tls-13", "lib-bouncycastle"]
+    },
+    {
+      "ref": "crypto-tls-13",
+      "dependsOn": [
+        "crypto-algo-rsa4096",
+        "crypto-algo-aes256-gcm",
+        "crypto-algo-sha384",
+        "crypto-algo-ecdsa-p384"
+      ]
+    },
+    {
+      "ref": "lib-bouncycastle",
+      "dependsOn": [
+        "crypto-algo-rsa4096",
+        "crypto-algo-aes256-gcm",
+        "crypto-algo-hmac-sha256",
+        "crypto-algo-ed25519"
+      ]
+    }
+  ]
+}

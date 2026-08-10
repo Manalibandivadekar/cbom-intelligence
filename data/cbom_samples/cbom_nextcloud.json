@@ -1,0 +1,184 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:2d7b7ffe-ff8b-4d74-8e32-7be7392d49ab",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-26T06:51:46.191803",
+    "component": {
+      "type": "application",
+      "bom-ref": "app-nextcloud",
+      "name": "nextcloud",
+      "version": "latest",
+      "description": "Nextcloud - Self-hosted cloud file storage and collaboration"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "lib-openssl",
+      "name": "OpenSSL",
+      "description": "via PHP openssl extension"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-aes-256-ctr-256-fe27f7",
+      "name": "AES-256-CTR",
+      "description": "Server-side file encryption (E2EE)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-aes-128-gcm-128-5bf0d7",
+      "name": "AES-128-GCM",
+      "description": "Server-side encryption v2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "128"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-rsa-4096-77bfbe",
+      "name": "RSA",
+      "description": "File encryption master key wrapping",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "parameterSetIdentifier": "4096"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-sha-256-256-b812dc",
+      "name": "SHA-256",
+      "description": "File integrity checking, HMAC tokens",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-sha-512-512-c6fa88",
+      "name": "SHA-512",
+      "description": "Password hashing input",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "512"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-argon2-fb5651",
+      "name": "Argon2",
+      "description": "Password hashing (argon2id, default since NC 28)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "derive"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-bcrypt-e2d7a4",
+      "name": "bcrypt",
+      "description": "Legacy password hashing fallback",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "cryptoFunctions": [
+            "derive"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-hmac-sha256-256-390ce3",
+      "name": "HMAC-SHA256",
+      "description": "CSRF token generation",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "cryptoFunctions": [
+            "tag"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-http-8e5f0a",
+      "name": "HTTP 1.1 (No TLS)",
+      "description": "Default Docker config has no TLS",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "HTTP",
+          "version": "1.1",
+          "cipherSuites": []
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app-nextcloud",
+      "dependsOn": [
+        "lib-openssl",
+        "algo-aes-256-ctr-256-fe27f7",
+        "algo-aes-128-gcm-128-5bf0d7",
+        "algo-rsa-4096-77bfbe",
+        "algo-sha-256-256-b812dc",
+        "algo-sha-512-512-c6fa88",
+        "algo-argon2-fb5651",
+        "algo-bcrypt-e2d7a4",
+        "algo-hmac-sha256-256-390ce3",
+        "protocol-http-8e5f0a"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:62124f5d-8a65-4667-903c-50c9a8278eaf",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-26T06:53:01.266572",
+    "component": {
+      "type": "application",
+      "bom-ref": "app-roundcube",
+      "name": "roundcube",
+      "version": "latest",
+      "description": "Roundcube - Open source webmail client"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "lib-openssl",
+      "name": "OpenSSL",
+      "description": "via PHP openssl extension, GnuPG for PGP"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-des-56-80c7af",
+      "name": "DES",
+      "description": "IMAP CRAM-MD5/DIGEST-MD5 legacy auth compatibility",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "56"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-3des-168-ca7e9a",
+      "name": "3DES",
+      "description": "S/MIME legacy cipher support",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "168"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-rc4-128-0433f4",
+      "name": "RC4",
+      "description": "Legacy IMAP server compatibility",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "stream-cipher",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "128"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-md5-128-2cd6fc",
+      "name": "MD5",
+      "description": "CRAM-MD5 IMAP authentication, legacy password hash",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "128"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-sha-1-160-556e2b",
+      "name": "SHA-1",
+      "description": "IMAP DIGEST-MD5 auth, PGP key fingerprints",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "160"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-sha-256-256-5f0836",
+      "name": "SHA-256",
+      "description": "Session token hashing, SRI integrity",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-aes-256-cbc-256-c4ae5a",
+      "name": "AES-256-CBC",
+      "description": "Enigma PGP plugin symmetric encryption",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-rsa-2048-276719",
+      "name": "RSA",
+      "description": "S/MIME and PGP/GPG message encryption",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-ecdsa-1b1e75",
+      "name": "ECDSA",
+      "description": "PGP key support (ECDSA curves)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-hmac-sha256-256-06f58b",
+      "name": "HMAC-SHA256",
+      "description": "Cookie integrity, session management",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "cryptoFunctions": [
+            "tag"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-blowfish-128-e81679",
+      "name": "blowfish",
+      "description": "DES-key generation for legacy IMAP",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "128"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-http-f26856",
+      "name": "HTTP 1.1 (No TLS)",
+      "description": "Web interface without TLS",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "HTTP",
+          "version": "1.1",
+          "cipherSuites": []
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-imap-681e9a",
+      "name": "IMAP/SMTP",
+      "description": "Mail protocols (may use STARTTLS)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "IMAP",
+          "version": "4",
+          "cipherSuites": []
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app-roundcube",
+      "dependsOn": [
+        "lib-openssl",
+        "algo-des-56-80c7af",
+        "algo-3des-168-ca7e9a",
+        "algo-rc4-128-0433f4",
+        "algo-md5-128-2cd6fc",
+        "algo-sha-1-160-556e2b",
+        "algo-sha-256-256-5f0836",
+        "algo-aes-256-cbc-256-c4ae5a",
+        "algo-rsa-2048-276719",
+        "algo-ecdsa-1b1e75",
+        "algo-hmac-sha256-256-06f58b",
+        "algo-blowfish-128-e81679",
+        "protocol-http-f26856",
+        "protocol-imap-681e9a"
+      ]
+    }
+  ]
+}

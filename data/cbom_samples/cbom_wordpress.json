@@ -1,0 +1,151 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:35737fe0-8ba7-44db-a5ac-6009f28a2a06",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-26T06:45:35.204106",
+    "component": {
+      "type": "application",
+      "bom-ref": "app-wordpress",
+      "name": "wordpress",
+      "version": "latest",
+      "description": "WordPress CMS - PHP-based content management system"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "lib-openssl",
+      "name": "OpenSSL",
+      "description": "via PHP openssl extension"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-md5-128-c4afc2",
+      "name": "MD5",
+      "description": "Password hashing via phpass (MD5-based iterated)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "128"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-sha-1-160-f79632",
+      "name": "SHA-1",
+      "description": "Legacy HMAC for nonces and auth cookies",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "160"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-sha-256-256-99fbcb",
+      "name": "SHA-256",
+      "description": "wp_hash() for cookie authentication tokens",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-aes-256-cbc-256-a4155f",
+      "name": "AES-256-CBC",
+      "description": "Auth cookie encryption with wp-config salt keys",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-rsa-2048-b40bbd",
+      "name": "RSA",
+      "description": "WordPress.org plugin/theme update signature verification",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algo-hmac-sha256-256-35e519",
+      "name": "HMAC-SHA256",
+      "description": "HMAC for CSRF nonce generation",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "cryptoFunctions": [
+            "tag"
+          ],
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol-http-fe13b8",
+      "name": "HTTP 1.1 (No TLS)",
+      "description": "Default Docker config has no TLS",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "HTTP",
+          "version": "1.1",
+          "cipherSuites": []
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app-wordpress",
+      "dependsOn": [
+        "lib-openssl",
+        "algo-md5-128-c4afc2",
+        "algo-sha-1-160-f79632",
+        "algo-sha-256-256-99fbcb",
+        "algo-aes-256-cbc-256-a4155f",
+        "algo-rsa-2048-b40bbd",
+        "algo-hmac-sha256-256-35e519",
+        "protocol-http-fe13b8"
+      ]
+    }
+  ]
+}
