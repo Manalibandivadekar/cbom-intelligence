@@ -37,6 +37,13 @@ def get_embeddings() -> OllamaEmbeddings:
     )
 
 
+# Process-level caches so a long-lived process (e.g. the Streamlit app, or a single
+# `analyse()` run that queries the KB many times) doesn't reopen the Chroma DB or
+# re-fetch+re-tokenize the whole collection for BM25 on every single query.
+_VECTORSTORE_CACHE: dict[str, Chroma] = {}
+_BM25_CACHE: dict[tuple, tuple] = {}
+
+
 # ── Knowledge Base B: Reference Documents ──────────────────────────────
 
 def build_knowledge_base(
@@ -47,20 +54,25 @@ def build_knowledge_base(
     """Load Markdown docs, chunk them intelligently, embed, and persist to ChromaDB."""
     knowledge_dir = Path(knowledge_dir or config.KNOWLEDGE_DIR)
     persist_dir = Path(persist_dir or config.CHROMA_PERSIST_DIR)
+    cache_key = str(persist_dir)
 
     # Return existing DB if present and not forcing rebuild
     if persist_dir.exists() and not force_rebuild:
-        return Chroma(
-            collection_name=config.CHROMA_COLLECTION,
-            persist_directory=str(persist_dir),
-            embedding_function=get_embeddings(),
-            collection_metadata={"hnsw:space": "cosine"},
-        )
+        if cache_key not in _VECTORSTORE_CACHE:
+            _VECTORSTORE_CACHE[cache_key] = Chroma(
+                collection_name=config.CHROMA_COLLECTION,
+                persist_directory=str(persist_dir),
+                embedding_function=get_embeddings(),
+                collection_metadata={"hnsw:space": "cosine"},
+            )
+        return _VECTORSTORE_CACHE[cache_key]
 
     # Chroma won't update metadata (e.g. hnsw:space) or clear docs on an already-existing
     # collection, so a force rebuild must wipe the persisted dir first or it's a no-op.
     if force_rebuild and persist_dir.exists():
         shutil.rmtree(persist_dir)
+    _VECTORSTORE_CACHE.pop(cache_key, None)
+    _BM25_CACHE.clear()
 
     # Load documents
     loader = DirectoryLoader(
@@ -144,6 +156,7 @@ def build_knowledge_base(
         collection_metadata={"hnsw:space": "cosine"},
     )
 
+    _VECTORSTORE_CACHE[cache_key] = vectorstore
     return vectorstore
 
 
@@ -221,6 +234,7 @@ def add_document_to_kb(
 
     # Add to existing collection (incremental, no rebuild)
     vectorstore.add_documents(chunks)
+    _BM25_CACHE.clear()  # corpus changed - stale BM25 index would miss the new chunks
 
     return len(chunks)
 
@@ -342,13 +356,25 @@ def _bm25_candidates(
     top_k: int,
     filter_metadata: dict[str, Any] | None = None,
 ) -> list[tuple[str, dict[str, Any], float]]:
-    """Sparse keyword retrieval (BM25) over the same collection as the dense search."""
-    raw = vectorstore.get(where=filter_metadata or None, include=["documents", "metadatas"])
-    documents, metadatas = raw["documents"], raw["metadatas"]
-    if not documents:
-        return []
+    """Sparse keyword retrieval (BM25) over the same collection as the dense search.
 
-    bm25 = BM25Okapi([_tokenize(doc) for doc in documents])
+    The tokenized corpus + BM25 index are cached per (vectorstore, filter) so repeated
+    queries against the same collection don't re-fetch and re-tokenize it every time.
+    """
+    filter_key = tuple(sorted(filter_metadata.items())) if filter_metadata else None
+    cache_key = (id(vectorstore), filter_key)
+
+    cached = _BM25_CACHE.get(cache_key)
+    if cached is None:
+        raw = vectorstore.get(where=filter_metadata or None, include=["documents", "metadatas"])
+        documents, metadatas = raw["documents"], raw["metadatas"]
+        if not documents:
+            return []
+        bm25 = BM25Okapi([_tokenize(doc) for doc in documents])
+        cached = (documents, metadatas, bm25)
+        _BM25_CACHE[cache_key] = cached
+
+    documents, metadatas, bm25 = cached
     scores = bm25.get_scores(_tokenize(question))
     ranked = sorted(range(len(documents)), key=lambda i: scores[i], reverse=True)[:top_k]
     return [(documents[i], metadatas[i], float(scores[i])) for i in ranked if scores[i] > 0]

@@ -200,6 +200,7 @@ def generate_json_report(analysis: AnalysisResult, score: ModernizationScore) ->
         },
         "migration_plan": {
             "timeline": analysis.migration_plan.timeline_recommendation,
+            "summary": analysis.migration_plan.summary,
             "steps": [
                 {
                     "priority": s.priority,
@@ -236,14 +237,14 @@ def save_report(analysis: AnalysisResult, score: ModernizationScore, output_dir:
 # ── helpers ────────────────────────────────────────────────────────────
 
 def _algo_status(name: str) -> str:
-    from config import DEPRECATED_ALGORITHMS, QUANTUM_VULNERABLE_ALGORITHMS, PQC_SAFE_ALGORITHMS
-    if name in DEPRECATED_ALGORITHMS:
-        return "DEPRECATED"
-    if name in QUANTUM_VULNERABLE_ALGORITHMS:
-        return "QUANTUM-VULNERABLE"
-    if name in PQC_SAFE_ALGORITHMS or any(s in name for s in ("AES", "SHA-256", "SHA-384", "SHA-512")):
-        return "SECURE"
-    return "REVIEW"
+    from config import classify_algorithm
+    category = classify_algorithm(name)
+    return {
+        "deprecated": "DEPRECATED",
+        "quantum_vulnerable": "QUANTUM-VULNERABLE",
+        "pqc_safe": "SECURE",
+        "unknown": "REVIEW",
+    }[category]
 
 
 def _cert_status(not_valid_after: str) -> str:

@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import config
+from config import classify_algorithm
 from cbom_parser import CBOMReport
 from agents import RiskResult, PolicyResult, DependencyResult
 
@@ -105,8 +106,7 @@ class ScoringEngine:
 
         algos = report.algorithms()
         total = len(algos)
-        pqc_safe = sum(1 for a in algos if a.name in config.PQC_SAFE_ALGORITHMS
-                       or any(s in a.name for s in ("AES", "SHA-256", "SHA-384", "SHA-512", "SHA-3")))
+        pqc_safe = sum(1 for a in algos if classify_algorithm(a.name) == "pqc_safe")
 
         return ModernizationScore(
             overall_score=round(overall, 1),
@@ -129,9 +129,10 @@ class ScoringEngine:
         safe = 0
 
         for a in algos:
-            if a.name in config.DEPRECATED_ALGORITHMS:
+            category = classify_algorithm(a.name)
+            if category == "deprecated":
                 deprecated += 1
-            elif a.name in config.QUANTUM_VULNERABLE_ALGORITHMS:
+            elif category == "quantum_vulnerable":
                 quantum_vulnerable += 1
             else:
                 safe += 1
@@ -154,9 +155,7 @@ class ScoringEngine:
         total = 0
         for a in algos:
             total += 1
-            if a.name in config.PQC_SAFE_ALGORITHMS or any(
-                s in a.name for s in ("AES", "SHA-256", "SHA-384", "SHA-512", "SHA-3", "HMAC")
-            ):
+            if classify_algorithm(a.name) == "pqc_safe":
                 pqc_safe += 1
 
         score = (pqc_safe / total) * 100 if total else 100

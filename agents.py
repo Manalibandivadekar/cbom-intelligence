@@ -372,11 +372,12 @@ class RiskAssessmentAgent:
         score = 1  # LOW by default
 
         name = comp.name
-        if name in config.DEPRECATED_ALGORITHMS:
+        category = config.classify_algorithm(name)
+        if category == "deprecated":
             reasons.append(f"{name} is deprecated/broken")
             score = max(score, 4)
 
-        if name in config.QUANTUM_VULNERABLE_ALGORITHMS:
+        if category == "quantum_vulnerable":
             reasons.append(f"{name} is quantum-vulnerable")
             score = max(score, 3)
 
@@ -396,7 +397,7 @@ class RiskAssessmentAgent:
         if not reasons:
             reasons.append("Algorithm meets current standards")
 
-        recommendation = config.PQC_MIGRATION_MAP.get(name, "No migration needed")
+        recommendation = config.recommend_migration(name) or "No migration needed"
 
         level = {4: "CRITICAL", 3: "HIGH", 2: "MEDIUM", 1: "LOW"}[score]
         return RiskItem(
@@ -727,13 +728,19 @@ class Orchestrator:
             retrieved_evidence = query_knowledge_base(query, top_k=8)
             rag_context = compress_context(retrieved_evidence, max_tokens=2000)
 
-            # Store retrieved context in standards results
+            # Store retrieved context in standards results (dedupe by name — several
+            # components often share an identical algorithm name — and skip the LLM
+            # rerank pass here: this evidence only feeds the report's "Sources" citation
+            # list, not any LLM reasoning, so hybrid+authority ranking alone is enough).
+            evidence_cache: dict[str, list[dict]] = {}
             for sr in standards_results:
-                algo_evidence = query_knowledge_base(
-                    f"{sr.algorithm_name} security status replacement",
-                    top_k=2,
-                )
-                sr.retrieved_context = algo_evidence
+                if sr.algorithm_name not in evidence_cache:
+                    evidence_cache[sr.algorithm_name] = query_knowledge_base(
+                        f"{sr.algorithm_name} security status replacement",
+                        top_k=2,
+                        use_llm_rerank=False,
+                    )
+                sr.retrieved_context = evidence_cache[sr.algorithm_name]
 
             # 4. ONE LLM CALL — consolidate everything and explain
             consolidated_findings = self._build_consolidated_findings(
@@ -742,7 +749,9 @@ class Orchestrator:
 
             FINAL_PROMPT = PromptTemplate(
                 input_variables=["app_name", "findings", "evidence"],
-                template="""You are a senior cryptographic security advisor conducting a PQC readiness assessment.
+                template="""You are a cryptographic security advisor writing a report for two audiences at once:
+a non-expert stakeholder (e.g. a manager or auditor with no crypto background) who needs
+to understand what's wrong and why it matters, and an engineer who has to actually fix it.
 
 ## Application Under Analysis
 {app_name}
@@ -755,32 +764,47 @@ class Orchestrator:
 
 ## YOUR TASK
 
-Based on the computed facts and retrieved evidence above, produce an expert-level 
-migration advisory report. You must:
+Using only the facts above, write the report in this exact structure:
 
-1. EXECUTIVE SUMMARY (2-3 sentences): Overall cryptographic posture and urgency level.
+1. PLAIN-LANGUAGE SUMMARY (for a non-expert — avoid jargon, or define it inline):
+   - One sentence stating the overall score/grade and what it means in practice.
+   - 2-4 bullet points, each naming a REAL problem from the findings above in plain
+     English (e.g. "Your SSH login uses SHA-1, an outdated method that can be forged")
+     rather than abstract algorithm talk.
 
-2. CRITICAL FINDINGS (for each item with risk score >= 3):
-   - What it is and where it's used (cite CBOM component reference)
-   - WHY it's dangerous (cite specific attack: Shor's algorithm, collision attack, etc.)
-   - What to replace it with (cite NIST FIPS number or CNSA 2.0 section)
-   - Migration timeline (cite CNSA 2.0 deadline or TNO phase)
-   - Dependencies/blockers (what else must change first)
+2. STEP-BY-STEP IMPLEMENTATION PLAN (for the engineer who will do the work):
+   Group concrete, ordered steps into three phases. Every step must name the actual
+   component(s) it applies to (cite the CBOM component name) and its replacement,
+   pulled from the findings above:
+   - PHASE 1 - IMMEDIATE (this week, low risk, no compatibility concerns): fix
+     deprecated/banned algorithms (policy violations, risk_score 4).
+   - PHASE 2 - SHORT-TERM (next 1-3 months, needs a maintenance window): the
+     highest-blast-radius quantum-vulnerable items (risk_score 3), grouped by where
+     they're used (e.g. all TLS cipher suites together, all SSH key-exchange
+     algorithms together).
+   - PHASE 3 - LONGER-TERM (aligned to the CNSA 2.0 / regulatory deadline in the
+     evidence): remaining quantum-vulnerable items and hybrid PQC rollout, citing the
+     specific replacement standard (ML-KEM/ML-DSA FIPS number) for each.
 
-3. SAFE COMPONENTS: Briefly confirm which algorithms are quantum-safe and need no action.
+3. SAFE COMPONENTS: One line confirming which algorithms need no action.
 
-4. RECOMMENDED MIGRATION ORDER:
-   Prioritize by: blast radius > HNDL exposure > regulatory deadline > effort
-   Explain WHY this order (not just what).
+4. KEY RISKS OF DELAY: 2-3 bullets on what happens if this plan is postponed 12 months.
 
-5. KEY RISKS OF DELAY: What happens if migration is postponed 12 months.
-
-Be specific. Cite component names, key sizes, blast radius numbers, and standard references.
-Do NOT invent facts not present in the analysis results above.
-If evidence is insufficient for a claim, say "insufficient evidence" rather than guessing.""",
+Be specific and reference real component names, scores, and standard references from the
+findings above. Do NOT invent facts not present in the analysis results above. If evidence
+is insufficient for a claim, say "insufficient evidence" rather than guessing.""",
             )
 
-            llm = get_llm(temperature=0.2)
+            # This single generation call dominates --llm runtime (minutes on CPU-only
+            # Ollama) since it writes a full narrative report; num_predict bounds the
+            # worst case (raised slightly to fit both the plain-language summary and
+            # the phased implementation plan the prompt now asks for).
+            llm = OllamaLLM(
+                model=config.LLM_MODEL,
+                base_url=config.OLLAMA_BASE_URL,
+                temperature=0.2,
+                num_predict=900,
+            )
             chain = FINAL_PROMPT | llm
             llm_explanation = chain.invoke({
                 "app_name": f"{report.metadata.app_name} v{report.metadata.app_version}",
@@ -858,12 +882,13 @@ If evidence is insufficient for a claim, say "insufficient evidence" rather than
         return "\n".join(lines)
 
     def _rule_based_status(self, name: str) -> str:
-        if name in config.DEPRECATED_ALGORITHMS:
-            replacement = config.PQC_MIGRATION_MAP.get(name, "modern alternative")
+        category = config.classify_algorithm(name)
+        if category == "deprecated":
+            replacement = config.recommend_migration(name) or "modern alternative"
             return f"DEPRECATED: {name} is broken/deprecated. Replace with {replacement}."
-        if name in config.QUANTUM_VULNERABLE_ALGORITHMS:
-            replacement = config.PQC_MIGRATION_MAP.get(name, "PQC alternative")
+        if category == "quantum_vulnerable":
+            replacement = config.recommend_migration(name) or "PQC alternative"
             return f"QUANTUM-VULNERABLE: {name} will be broken by quantum computers. Migrate to {replacement}."
-        if name in config.PQC_SAFE_ALGORITHMS or any(s in name for s in ("AES", "SHA-2", "SHA-3", "SHA-256", "SHA-384", "SHA-512")):
+        if category == "pqc_safe":
             return f"SECURE: {name} is considered quantum-safe. No migration needed."
         return f"UNKNOWN: {name} requires manual review."

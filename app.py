@@ -120,6 +120,20 @@ def display_results(data: dict):
                 if step.get("dependencies_affected"):
                     st.write(f"**Affected Dependencies:** {', '.join(step['dependencies_affected'])}")
 
+    if plan.get("summary"):
+        st.subheader("Detailed Plan")
+        st.markdown(plan["summary"])
+
+    # ── Download ──
+    app_info = data.get("application", {})
+    file_stub = app_info.get("name", "cbom").replace(" ", "_").lower()
+    st.download_button(
+        "⬇️ Download JSON Report",
+        data=json.dumps(data, indent=2),
+        file_name=f"report_{file_stub}.json",
+        mime="application/json",
+    )
+
     # ── Raw JSON ──
     with st.expander("Raw JSON Report"):
         st.json(data)
@@ -155,7 +169,7 @@ if analysis_mode == "Sample CBOM":
             resp = httpx.get(
                 f"{API_URL}/analyse/sample/{selected}",
                 params={"use_llm": use_llm},
-                timeout=1200,
+                timeout=None,  # CPU-only Ollama generation can run well past 20 min
             )
             if resp.status_code == 200:
                 display_results(resp.json())
@@ -181,7 +195,7 @@ else:
                 f"{API_URL}/analyse/upload",
                 files=files,
                 params={"use_llm": use_llm},
-                timeout=1200,
+                timeout=None,  # CPU-only Ollama generation can run well past 20 min
             )
             if resp.status_code == 200:
                 display_results(resp.json())
